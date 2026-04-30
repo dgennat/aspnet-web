@@ -1,0 +1,111 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="default.Master.cs" Inherits="WEB460_Week1_GENNAT.presentation.DefaultMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Page Title</title>
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+
+    <link href="~/content/bootstrap.css" rel="stylesheet" />
+    <link href="~/content/bootstrap-grid.css" rel="stylesheet" />
+    <link href="~/mystyles/myStyles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <form id="mainform" runat="server">
+
+        <div class="container-fluid">
+
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+                <asp:Image ID="nav" runat="server"
+                    ImageUrl="~/presentation/images/nav.png"
+                    CssClass="mr-2" />
+
+                <a class="navbar-brand" href="#">Navigate</a>
+
+                <div class="collapse navbar-collapse" id="myNavbar">
+                    <ul class="navbar navbar-expand-lg navbar-light bg-light">
+
+                        <li runat="server" id="liIndex" class="nav-item nav-link">
+                            <asp:Image ID="imgIndex" runat="server"
+                                ImageUrl="~/presentation/images/home.png" />
+                            <asp:HyperLink ID="linkIndex" runat="server"
+                                NavigateUrl="~/Default.aspx"
+                                Text="Home" />
+                        </li>
+
+                        <li runat="server" id="liCheckout" class="nav-item nav-link">
+                            <asp:Image ID="imgCheckout" runat="server"
+                                ImageUrl="~/presentation/images/shopping.png" />
+                            <asp:HyperLink ID="linkCheckOut" runat="server"
+                                NavigateUrl="~/presentation/CheckOut.aspx"
+                                Text="Checkout" />
+                        </li>
+
+                        <li runat="server" id="liEmp" class="nav-item nav-link">
+                            <asp:Image ID="imgEmp" runat="server"
+                                ImageUrl="~/presentation/images/smiley.png" />
+                            <asp:HyperLink ID="linkEmp" runat="server"
+                                NavigateUrl="~/presentation/EmployeeInformationNEW.aspx"
+                                Text="Employee Info" />
+                        </li>
+
+                        <li runat="server" id="liManage" class="nav-item nav-link">
+                            <asp:Image ID="imgManager" runat="server"
+                                ImageUrl="~/presentation/images/list.png" />
+                            <asp:HyperLink ID="linkManage" runat="server"
+                                NavigateUrl="~/presentation/EmployeeList.aspx"
+                                Text="Employee List" />
+                        </li>
+
+                        <li runat="server" id="liLogout" class="nav-item nav-link ms-auto">
+                            <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/presentation/logout.aspx" Text="Log Out"></asp:HyperLink>
+                        </li>
+
+
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="jumbotron">
+                <div class="col-3">
+                    <asp:ContentPlaceHolder ID="pageImage" runat="server" />
+                </div>
+                <div class="col-9">
+                    <asp:ContentPlaceHolder ID="PageInformation" runat="server" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-10 mt-1">
+                    <section>
+                        <asp:ContentPlaceHolder ID="mainContent" runat="server" />
+                    </section>
+                </div>
+
+                <div class="col-2 mt-1">
+                    <h3>Contact Us:</h3>
+                    <span class="phone">phone:</span><br />
+                    <a href="mailto:info@wavecresteng.com?Subject=Interested%20in%20Services">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+
+            <footer>
+                <p>Dean's Project &copy; 2026 all rights reserved</p>
+                <p>
+                    <asp:Image ID="Image3"
+                        runat="server"
+                        ImageUrl="~/presentation/images/butterfly.png" />
+                </p>
+            </footer>
+
+        </div>
+
+    </form>
+</body>
+</html>
